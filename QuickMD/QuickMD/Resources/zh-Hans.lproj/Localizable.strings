@@ -91,6 +91,9 @@
 "0 results" = "0 个结果";
 "Copy" = "复制";
 "Select All" = "全选";
+"Cut" = "剪切";
+"Paste" = "粘贴";
+"Delete" = "删除";
 "Copy code" = "复制代码";
 "Copy section" = "复制章节";
 "Expand section" = "展开章节";

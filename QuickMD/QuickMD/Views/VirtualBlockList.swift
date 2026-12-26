@@ -1999,11 +1999,27 @@ final class BlockTableView: NSTableView {
     }
 
     /// Edit ▸ Select All (⌘A): the whole document, not every row of a list.
+    static var activeReader: BlockTableView? {
+        guard let window = NSApp.keyWindow, window.attachedSheet == nil,
+              !(window.firstResponder is NSText), let root = window.contentView else { return nil }
+        return reader(in: root)
+    }
+
+    private static func reader(in view: NSView) -> BlockTableView? {
+        guard !view.isHidden else { return nil }
+        if let table = view as? BlockTableView, !table.isDocumentCovered { return table }
+        for child in view.subviews {
+            if let table = reader(in: child) { return table }
+        }
+        return nil
+    }
+
     override func selectAll(_ sender: Any?) {
         guard let selectionController else {
             super.selectAll(sender)
             return
         }
+        selectionController.takeFocusForClick()
         selectionController.selectAll()
     }
 

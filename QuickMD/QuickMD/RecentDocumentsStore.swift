@@ -754,6 +754,14 @@ extension RecentDocumentsStore.Environment {
                 let opens = ObjCMethodGate.installAlreadyOpenObserver(
                     #selector(NSDocumentController.openDocument(withContentsOf:display:completionHandler:)),
                     on: controllerClass) { document in
+                        DispatchQueue.main.async {
+                            guard let doc = document as? NSDocument,
+                                  let window = doc.windowControllers.first?.window
+                                    ?? WindowTabbing.documentWindows.first(where: {
+                                        doc.fileURL != nil && $0.representedURL == doc.fileURL
+                                    }) else { return }
+                            WindowTabbing.presentDocument(window)
+                        }
                         // AppKit completes an open on the main thread.
                         if Thread.isMainThread {
                             MainActor.assumeIsolated { openedAgain(document) }

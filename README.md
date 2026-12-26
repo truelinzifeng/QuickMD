@@ -2,7 +2,7 @@
 
 一款面向中文阅读的原生 macOS 文档阅读器。用它浏览带有表格和公式的 Markdown，也可以直接打开 TXT，按原样阅读笔记、访谈记录和书稿。
 
-**[下载 Apple Silicon 版 DMG](https://github.com/truelinzifeng/QuickMD/releases/download/v1.17.0-zh.1/QuickMD-1.17.0-zh.1-arm64.dmg)**　·　[版本说明与校验值](https://github.com/truelinzifeng/QuickMD/releases/tag/v1.17.0-zh.1)　·　macOS 13 或更高版本
+**[下载 Apple Silicon 版 DMG](https://github.com/truelinzifeng/QuickMD/releases/download/v1.17.0-zh.2/QuickMD-1.17.0-zh.2-arm64.dmg)**　·　[版本说明与校验值](https://github.com/truelinzifeng/QuickMD/releases/tag/v1.17.0-zh.2)　·　macOS 13 或更高版本
 
 ![QuickMD 实机截图，左侧为章节目录，右侧为包含表格的中文 Markdown 笔记](docs/screenshots/markdown.png)
 
@@ -32,6 +32,6 @@
 
 ## 来源与许可
 
-中文发行版 **1.17.0-zh.1** 由 [truelinzifeng](https://github.com/truelinzifeng/QuickMD) 维护，应用内沿用上游版本号 1.17.0。官方版本请访问 [b451c/quickmd](https://github.com/b451c/quickmd)。
+中文发行版 **1.17.0-zh.2** 由 [truelinzifeng](https://github.com/truelinzifeng/QuickMD) 维护，应用内沿用上游版本号 1.17.0。官方版本请访问 [b451c/quickmd](https://github.com/b451c/quickmd)。
 
 原作 © 2026 Bartosz Sroczyński (Falami.Studio)。本项目沿用 [MIT 许可证](LICENSE)，再分发时请保留版权声明及许可全文。第三方组件及字体遵循各自许可，详见[致谢与许可说明](QuickMD/QuickMD/Resources/Acknowledgements.md)。

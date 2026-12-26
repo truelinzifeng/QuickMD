@@ -58,6 +58,27 @@ struct QuickMDApp: App {
                 ExportPDFCommand()
                 PrintCommand()
             }
+            CommandGroup(replacing: .pasteboard) {
+                Button("Cut") { NSApp.sendAction(#selector(NSText.cut(_:)), to: nil, from: nil) }
+                    .keyboardShortcut("x")
+                Button("Copy") {
+                    if let reader = BlockTableView.activeReader, reader.selectionController?.hasSelection == true {
+                        reader.copy(nil)
+                    } else {
+                        NSApp.sendAction(#selector(NSText.copy(_:)), to: nil, from: nil)
+                    }
+                }.keyboardShortcut("c")
+                Button("Paste") { NSApp.sendAction(#selector(NSText.paste(_:)), to: nil, from: nil) }
+                    .keyboardShortcut("v")
+                Button("Delete") { (NSApp.keyWindow?.firstResponder as? NSText)?.delete(nil) }
+                Button("Select All") {
+                    if let reader = BlockTableView.activeReader {
+                        reader.selectAll(nil)
+                    } else {
+                        NSApp.sendAction(#selector(NSResponder.selectAll(_:)), to: nil, from: nil)
+                    }
+                }.keyboardShortcut("a")
+            }
             CommandGroup(replacing: .textEditing) {
                 FindMenuCommand()
                 Divider()
@@ -289,10 +310,12 @@ extension QuickMDAppDelegate {
             guard let closedWindow = note.object as? NSWindow,
                   closedWindow.representedURL != nil else { return }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
-                let remaining = NSApp.windows.contains {
-                    $0 !== closedWindow && $0.isVisible && $0.canBecomeMain
-                }
-                if !remaining { NSApp.terminate(nil) }
+                guard !WindowTabbing.hasOpenDocumentWindow(besides: closedWindow),
+                      NSDocumentController.shared.documents.isEmpty,
+                      !NSApp.windows.contains(where: {
+                          $0 !== closedWindow && ($0.isVisible || $0.isMiniaturized) && $0.canBecomeMain
+                      }) else { return }
+                NSApp.terminate(nil)
             }
         }
         OpenRecentMenu.shared.install()

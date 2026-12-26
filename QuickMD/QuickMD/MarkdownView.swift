@@ -378,7 +378,7 @@ struct MarkdownView: View {
                     }
                     .help("存储更改（⌘S）")
                     .disabled(!editSession.isDirty)
-                    Button { editSession.requestLeave() } label: {
+                    Button { editSession.finishEditing() } label: {
                         Label("完成", systemImage: "checkmark")
                     }
                     .help("完成编辑（Esc）")
@@ -729,7 +729,7 @@ struct MarkdownView: View {
                 editSession.save()
             }
             SourceDoneButton(theme: theme) {
-                editSession.requestLeave()
+                editSession.finishEditing()
             }
         }
         .chromeHoverCluster()
@@ -1581,7 +1581,7 @@ struct MarkdownView: View {
     /// `sideBySide`: enter with the preview beside the editor (⌥⇧⌘E).
     private func toggleSourceEdit(sideBySide: Bool = false) {
         if editSession.isActive {
-            editSession.requestLeave()
+            editSession.finishEditing()
             return
         }
         // A document inside the app's bundle is never edited (its menu items

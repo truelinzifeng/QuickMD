@@ -28,6 +28,7 @@ struct WindowConfigurator: NSViewRepresentable {
             let merged = WindowTabbing.joinExistingTabs(window, among: WindowTabbing.documentWindows)
             Self.sizeOnAttach(window, merged: merged, sized: sized)
             WindowSizeMemory.track(window)
+            WindowTabbing.presentDocument(window)
         }
         return view
     }
@@ -189,6 +190,22 @@ enum WindowTabbing {
     private static let registeredDocumentWindows = NSHashTable<NSWindow>.weakObjects()
 
     static var documentWindows: [NSWindow] { registeredDocumentWindows.allObjects }
+
+    // Wait for AppKit to finish attaching the window or switching tabs.
+    @MainActor static func presentDocument(_ window: NSWindow) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak window] in
+            guard let window, documentWindows.contains(window),
+                  window.isVisible || window.isMiniaturized || window.tabGroup != nil else { return }
+            if NSApp.isHidden { NSApp.unhide(nil) }
+            if let group = window.tabGroup, group.selectedWindow !== window {
+                group.selectedWindow = window
+            }
+            if window.isMiniaturized { window.deminiaturize(nil) }
+            NSApp.activate(ignoringOtherApps: true)
+            window.makeKeyAndOrderFront(nil)
+            window.attachedSheet?.makeKeyAndOrderFront(nil)
+        }
+    }
 
     static func registerDocumentWindow(_ window: NSWindow) {
         registeredDocumentWindows.add(window)

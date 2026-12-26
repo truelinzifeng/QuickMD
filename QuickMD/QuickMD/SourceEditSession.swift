@@ -603,7 +603,21 @@ final class SourceEditSession: ObservableObject {
 
     // MARK: - Leaving (S-D10)
 
-    /// Esc, Done, the toggle command. Clean → leaves at once. Dirty → the
+    // Explicit Done on a blank file commits the first text through the normal save checks.
+    func finishEditing() {
+        guard isActive, savedText.isEmpty, !editor.text.isEmpty else {
+            requestLeave()
+            return
+        }
+        runChain(nil) { finish in
+            performSave(window: window) { [self] saved in
+                if saved { leave() }
+                finish(saved)
+            }
+        }
+    }
+
+    /// Esc or a normal dirty document. Clean → leaves at once. Dirty → the
     /// unsaved-changes sheet: Save leaves only if the save succeeded, Don't
     /// Save leaves and drops the buffer, Cancel stays. `then(true)` = left;
     /// false also when another prompt is already up.
